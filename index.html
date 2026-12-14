@@ -1499,7 +1499,10 @@ function vMore(){
     <div class="hero"><div class="prof"><div class="pava">${initial()}</div><div><div class="hl">This is</div><div class="big mid">${esc(p.name && p.name !== "Me" ? p.name + "'s money" : "My money")}</div><div class="hs">🏆 ${got} badge${got === 1 ? "" : "s"} · ${p.tx.length} entries</div></div></div></div></div>`;
   const outC = p.cats.filter(c => c.kind === "out"), inC = p.cats.filter(c => c.kind === "in");
   const chip = c => `<button class="cchip" data-act="editcat" data-id="${c.id}">${ava(c)}${esc(c.name)}</button>`;
-  return `${sec("🛟 Backup")}
+  return `${sec("🏦 Bank history")}
+    <div class="card pad"><p style="margin-top:0">Bring in spending and pay from your bank. In online banking, export your transactions as a CSV file, then pick it here. Anything already in the app is skipped.</p>
+      <div class="acts"><button class="btn" data-act="import">Bring in a bank CSV file</button></div></div>
+    ${sec("🛟 Backup")}
     <div class="card pad"><p style="margin-top:0">Your records are kept only on this phone. If the phone is lost or the app's data is cleared, a backup is the only way to get them back.</p>
       <p class="note">${store.lastBackup ? "Last backup: " + fmtD(store.lastBackup) : "No backup saved yet."}</p>
       <div class="acts"><button class="btn" data-act="backup">Save a backup file</button><button class="btn2" data-act="copyb">Copy backup</button><button class="btn2" data-act="csv">Export spending (CSV)</button></div>
